@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors */
+  --color-primary: #2D3748; /* gray-700 - Sophisticated foundation for headlines and navigation */
+  --color-secondary: #4A5568; /* gray-600 - Supporting text and subtle interface elements */
+  --color-accent: #3182CE; /* blue-600 - Strategic focus for CTAs and links */
+  
+  /* Background Colors */
+  --color-background: #FFFFFF; /* white - Clean canvas for content and portfolio pieces */
+  --color-surface: #F7FAFC; /* gray-50 - Subtle section separation and card backgrounds */
+  
+  /* Text Colors */
+  --color-text-primary: #1A202C; /* gray-900 - High contrast for extended reading comfort */
+  --color-text-secondary: #718096; /* gray-500 - Clear hierarchy for supporting information */
+  
+  /* Status Colors */
+  --color-success: #38A169; /* green-500 - Positive feedback and form confirmations */
+  --color-warning: #D69E2E; /* yellow-500 - Attention without alarm for important notices */
+  --color-error: #E53E3E; /* red-500 - Clear problem identification with helpful tone */
+  
+  /* Border Colors */
+  --color-border: #E2E8F0; /* gray-200 - Minimal borders for form inputs and content separation */
+  
+  /* Shadow Colors */
+  --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-primary);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  
+  .accent-text {
+    font-family: 'Crimson Pro', serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-opacity-50;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent text-accent border border-accent px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-accent hover:text-white focus:outline-none focus:ring-2 focus:ring-accent focus:ring-opacity-50;
+  }
+  
+  .card {
+    @apply bg-surface rounded-lg p-6 transition-all duration-300 ease-out;
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .card:hover {
+    @apply transform -translate-y-1;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .form-input {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 ease-out;
+  }
+  
+  .section-padding {
+    @apply py-16 px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animation-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animation-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+  
+  .animation-parallax {
+    transform: translateY(var(--parallax-offset, 0));
+    transition: transform 0.1s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}

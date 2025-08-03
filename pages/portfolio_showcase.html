@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Showcase - Portfolio Pro</title>
+    <meta name="description" content="Explore our diverse portfolio of web design, branding, photography, and development projects with advanced filtering and detailed case studies." />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fportfolio8967back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+        <nav class="container-max section-padding py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-accent" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                        <path d="M16 8L8 11v6c0 3.33 2.31 6.44 5.4 7.2 3.09-.76 5.4-3.87 5.4-7.2v-6L16 8z" fill="white"/>
+                    </svg>
+                    <span class="text-xl font-bold text-primary">Portfolio Pro</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-secondary hover:text-accent transition-colors duration-300">Home</a>
+                    <a href="portfolio_showcase.html" class="text-accent font-semibold">Portfolio</a>
+                    <a href="about_professional.html" class="text-secondary hover:text-accent transition-colors duration-300">About</a>
+                    <a href="services_pricing.html" class="text-secondary hover:text-accent transition-colors duration-300">Services</a>
+                    <a href="resource_center.html" class="text-secondary hover:text-accent transition-colors duration-300">Resources</a>
+                    <a href="contact_collaboration.html" class="btn-primary">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 text-secondary hover:text-accent transition-colors duration-300" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="md:hidden mt-4 pb-4 border-t border-gray-200 hidden" id="mobile-menu">
+                <div class="flex flex-col space-y-4 pt-4">
+                    <a href="homepage.html" class="text-secondary hover:text-accent transition-colors duration-300">Home</a>
+                    <a href="portfolio_showcase.html" class="text-accent font-semibold">Portfolio</a>
+                    <a href="about_professional.html" class="text-secondary hover:text-accent transition-colors duration-300">About</a>
+                    <a href="services_pricing.html" class="text-secondary hover:text-accent transition-colors duration-300">Services</a>
+                    <a href="resource_center.html" class="text-secondary hover:text-accent transition-colors duration-300">Resources</a>
+                    <a href="contact_collaboration.html" class="btn-primary w-full text-center">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="section-padding bg-gradient-to-br from-surface to-white">
+        <div class="container-max">
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-6xl font-bold text-primary mb-6 animation-fade-in">
+                    Creative <span class="text-gradient">Portfolio</span>
+                </h1>
+                <p class="text-xl text-secondary mb-8 animation-slide-up">
+                    Explore our diverse collection of projects spanning web design, branding, photography, and development. Each piece tells a unique story of creative problem-solving and client collaboration.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animation-slide-up">
+                    <button class="btn-primary" onclick="scrollToPortfolio()">View All Projects</button>
+                    <a href="contact_collaboration.html" class="btn-secondary">Start Your Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Filter Section -->
+    <section class="section-padding" id="portfolio-section">
+        <div class="container-max">
+            <!-- Filter Controls -->
+            <div class="mb-12">
+                <div class="flex flex-col lg:flex-row gap-6 items-center justify-between">
+                    <!-- Search Bar -->
+                    <div class="relative w-full lg:w-96">
+                        <input type="text" placeholder="Search projects..." class="form-input pl-12 pr-4" id="search-input" />
+                        <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-end">
+                        <button class="filter-btn active" data-filter="all">All Projects</button>
+                        <button class="filter-btn" data-filter="web-design">Web Design</button>
+                        <button class="filter-btn" data-filter="branding">Branding</button>
+                        <button class="filter-btn" data-filter="photography">Photography</button>
+                        <button class="filter-btn" data-filter="development">Development</button>
+                    </div>
+                </div>
+
+                <!-- Sort Options -->
+                <div class="flex flex-wrap gap-4 items-center justify-between mt-6 pt-6 border-t border-gray-200">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-secondary">Sort by:</span>
+                        <select class="form-input py-2 text-sm" id="sort-select">
+                            <option value="recent">Most Recent</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="featured">Featured</option>
+                            <option value="alphabetical">A-Z</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button class="p-2 text-secondary hover:text-accent transition-colors duration-300" id="grid-view" title="Grid View">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                            </svg>
+                        </button>
+                        <button class="p-2 text-accent" id="masonry-view" title="Masonry View">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                <!-- Project Card 1 - Web Design -->
+                <div class="portfolio-item web-design featured" data-title="E-commerce Platform Redesign" data-date="2025-01-15">
+                    <div class="card group cursor-pointer overflow-hidden" onclick="openProjectModal('project1')">
+                        <div class="relative overflow-hidden rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop&ixlib=rb-4.0.3" alt="E-commerce Platform Redesign" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" onerror="this.src='https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <h3 class="text-lg font-semibold mb-1">E-commerce Platform Redesign</h3>
+                                    <p class="text-sm opacity-90">TechCorp Solutions • Jan 2025</p>
+                                </div>
+                            </div>
+                            <!-- Favorite Button -->
+                            <button class="absolute top-4 right-4 p-2 bg-white/90 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">Web Design</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">Featured</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-2">E-commerce Platform Redesign</h3>
+                            <p class="text-secondary mb-4">Complete UX/UI overhaul resulting in 40% increase in conversion rates and improved user engagement.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-secondary">TechCorp Solutions</span>
+                                <span class="text-sm text-secondary">Jan 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 - Branding -->
+                <div class="portfolio-item branding" data-title="Sustainable Fashion Brand Identity" data-date="2024-12-20">
+                    <div class="card group cursor-pointer overflow-hidden" onclick="openProjectModal('project2')">
+                        <div class="relative overflow-hidden rounded-lg">
+                            <img src="https://images.pexels.com/photos/1667088/pexels-photo-1667088.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Sustainable Fashion Brand Identity" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=2564&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <h3 class="text-lg font-semibold mb-1">Sustainable Fashion Brand</h3>
+                                    <p class="text-sm opacity-90">EcoStyle Co. • Dec 2024</p>
+                                </div>
+                            </div>
+                            <button class="absolute top-4 right-4 p-2 bg-white/90 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-medium rounded-full">Branding</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-2">Sustainable Fashion Brand Identity</h3>
+                            <p class="text-secondary mb-4">Complete brand identity system including logo, packaging, and digital assets for eco-conscious fashion startup.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-secondary">EcoStyle Co.</span>
+                                <span class="text-sm text-secondary">Dec 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 - Photography -->
+                <div class="portfolio-item photography popular" data-title="Corporate Headshot Series" data-date="2024-11-30">
+                    <div class="card group cursor-pointer overflow-hidden" onclick="openProjectModal('project3')">
+                        <div class="relative overflow-hidden rounded-lg">
+                            <img src="https://images.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg" alt="Corporate Headshot Series" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <h3 class="text-lg font-semibold mb-1">Corporate Headshot Series</h3>
+                                    <p class="text-sm opacity-90">InnovateTech • Nov 2024</p>
+                                </div>
+                            </div>
+                            <button class="absolute top-4 right-4 p-2 bg-white/90 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded-full">Photography</span>
+                                <span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-medium rounded-full">Popular</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-2">Corporate Headshot Series</h3>
+                            <p class="text-secondary mb-4">Professional headshot photography for 50+ executives, featuring consistent lighting and brand-aligned styling.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-secondary">InnovateTech</span>
+                                <span class="text-sm text-secondary">Nov 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 4 - Development -->
+                <div class="portfolio-item development" data-title="React Dashboard Application" data-date="2024-10-15">
+                    <div class="card group cursor-pointer overflow-hidden" onclick="openProjectModal('project4')">
+                        <div class="relative overflow-hidden rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.0.3" alt="React Dashboard Application" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" onerror="this.src='https://images.pexels.com/photos/270348/pexels-photo-270348.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <h3 class="text-lg font-semibold mb-1">React Dashboard Application</h3>
+                                    <p class="text-sm opacity-90">DataFlow Systems • Oct 2024</p>
+                                </div>
+                            </div>
+                            <button class="absolute top-4 right-4 p-2 bg-white/90 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">Development</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-2">React Dashboard Application</h3>
+                            <p class="text-secondary mb-4">Custom analytics dashboard with real-time data visualization, user management, and advanced filtering capabilities.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-secondary">DataFlow Systems</span>
+                                <span class="text-sm text-secondary">Oct 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 5 - Web Design -->
+                <div class="portfolio-item web-design" data-title="Restaurant Website Redesign" data-date="2024-09-22">
+                    <div class="card group cursor-pointer overflow-hidden" onclick="openProjectModal('project5')">
+                        <div class="relative overflow-hidden rounded-lg">
+                            <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Restaurant Website Redesign" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <h3 class="text-lg font-semibold mb-1">Restaurant Website Redesign</h3>
+                                    <p class="text-sm opacity-90">Bella Vista • Sep 2024</p>
+                                </div>
+                            </div>
+                            <button class="absolute top-4 right-4 p-2 bg-white/90 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">Web Design</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-2">Restaurant Website Redesign</h3>
+                            <p class="text-secondary mb-4">Modern website design with online reservation system, menu showcase, and mobile-first approach.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-secondary">Bella Vista</span>
+                                <span class="text-sm text-secondary">Sep 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 6 - Branding -->
+                <div class="portfolio-item branding" data-title="Tech Startup Logo Design" data-date="2024-08-10">
+                    <div class="card group cursor-pointer overflow-hidden" onclick="openProjectModal('project6')">
+                        <div class="relative overflow-hidden rounded-lg">
+                            <img src="https://images.pixabay.com/photo/2016/12/30/10/03/logo-1940466_1280.jpg" alt="Tech Startup Logo Design" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1611224923853-80b023f02d71?q=80&w=2339&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <h3 class="text-lg font-semibold mb-1">Tech Startup Logo Design</h3>
+                                    <p class="text-sm opacity-90">NextGen AI • Aug 2024</p>
+                                </div>
+                            </div>
+                            <button class="absolute top-4 right-4 p-2 bg-white/90 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-medium rounded-full">Branding</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-2">Tech Startup Logo Design</h3>
+                            <p class="text-secondary mb-4">Modern logo design and brand guidelines for AI-focused technology startup, including variations and usage guidelines.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-secondary">NextGen AI</span>
+                                <span class="text-sm text-secondary">Aug 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="btn-secondary" id="load-more-btn">
+                    Load More Projects
+                    <svg class="w-4 h-4 ml-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work in Progress Section -->
+    <section class="section-padding bg-surface">
+        <div class="container-max">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-primary mb-4">Work in Progress</h2>
+                <p class="text-xl text-secondary max-w-3xl mx-auto">
+                    Get a sneak peek at our upcoming projects and see what's currently in development.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- WIP Project 1 -->
+                <div class="card">
+                    <div class="relative overflow-hidden rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1559028006-448665bd7c7f?q=80&w=2336&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Mobile App UI Design - Work in Progress" class="w-full h-48 object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/147413/twitter-facebook-together-exchange-of-information-147413.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                            <div class="bg-white/90 px-4 py-2 rounded-full">
+                                <span class="text-sm font-semibold text-primary">Coming Soon</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">Mobile App</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-medium rounded-full">In Progress</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-2">Fitness Tracking App</h3>
+                    <p class="text-secondary mb-4">Complete mobile app design for a fitness tracking platform with social features and personalized workout plans.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-secondary">FitLife Technologies</span>
+                        <span class="text-sm text-secondary">Expected: Mar 2025</span>
+                    </div>
+                </div>
+
+                <!-- WIP Project 2 -->
+                <div class="card">
+                    <div class="relative overflow-hidden rounded-lg mb-6">
+                        <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="E-learning Platform - Work in Progress" class="w-full h-48 object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=2274&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                            <div class="bg-white/90 px-4 py-2 rounded-full">
+                                <span class="text-sm font-semibold text-primary">75% Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">Web Platform</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-medium rounded-full">In Progress</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-2">E-learning Platform</h3>
+                    <p class="text-secondary mb-4">Comprehensive online learning platform with interactive courses, progress tracking, and instructor tools.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-secondary">EduTech Solutions</span>
+                        <span class="text-sm text-secondary">Expected: Feb 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden" id="project-modal">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-primary" id="modal-title">Project Details</h2>
+                    <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors duration-300" onclick="closeProjectModal()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6" id="modal-content">
+                    <!-- Modal content will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white section-padding">
+        <div class="container-max">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-8 h-8 text-accent" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <path d="M16 8L8 11v6c0 3.33 2.31 6.44 5.4 7.2 3.09-.76 5.4-3.87 5.4-7.2v-6L16 8z" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-bold">Portfolio Pro</span>
+                    </div>
+                    <p class="text-gray-300 mb-4 max-w-md">
+                        Premium portfolio template designed for creative professionals who demand excellence in their digital presence.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-accent transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-accent transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-accent transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-accent transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="homepage.html" class="text-gray-300 hover:text-accent transition-colors duration-300">Home</a></li>
+                        <li><a href="about_professional.html" class="text-gray-300 hover:text-accent transition-colors duration-300">About</a></li>
+                        <li><a href="services_pricing.html" class="text-gray-300 hover:text-accent transition-colors duration-300">Services</a></li>
+                        <li><a href="resource_center.html" class="text-gray-300 hover:text-accent transition-colors duration-300">Resources</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Get in Touch</h3>
+                    <ul class="space-y-2">
+                        <li class="text-gray-300">hello@portfoliopro.com</li>
+                        <li class="text-gray-300">+1 (555) 123-4567</li>
+                        <li><a href="contact_collaboration.html" class="text-accent hover:text-blue-300 transition-colors duration-300">Start a Project</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-600 pt-8 text-center">
+                <p class="text-gray-300">© 2025 Portfolio Pro. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll to portfolio section
+        function scrollToPortfolio() {
+            document.getElementById('portfolio-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const searchInput = document.getElementById('search-input');
+        const sortSelect = document.getElementById('sort-select');
+
+        // Add filter button styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                border: 1px solid #E2E8F0;
+                border-radius: 0.5rem;
+                background: white;
+                color: #4A5568;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .filter-btn:hover {
+                border-color: #3182CE;
+                color: #3182CE;
+            }
+            .filter-btn.active {
+                background: #3182CE;
+                color: white;
+                border-color: #3182CE;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Filter button click handlers
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                filterPortfolio(filter);
+            });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            filterPortfolio(getActiveFilter(), searchTerm);
+        });
+
+        // Sort functionality
+        sortSelect.addEventListener('change', function() {
+            sortPortfolio(this.value);
+        });
+
+        function getActiveFilter() {
+            const activeButton = document.querySelector('.filter-btn.active');
+            return activeButton ? activeButton.getAttribute('data-filter') : 'all';
+        }
+
+        function filterPortfolio(filter, searchTerm = '') {
+            portfolioItems.forEach(item => {
+                const categories = item.classList;
+                const title = item.getAttribute('data-title').toLowerCase();
+                
+                const matchesFilter = filter === 'all' || categories.contains(filter);
+                const matchesSearch = searchTerm === '' || title.includes(searchTerm);
+                
+                if (matchesFilter && matchesSearch) {
+                    item.style.display = 'block';
+                    item.style.animation = 'fadeIn 0.5s ease-out';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function sortPortfolio(sortBy) {
+            const grid = document.getElementById('portfolio-grid');
+            const items = Array.from(portfolioItems);
+            
+            items.sort((a, b) => {
+                switch(sortBy) {
+                    case 'recent':
+                        return new Date(b.getAttribute('data-date')) - new Date(a.getAttribute('data-date'));
+                    case 'popular':
+                        return b.classList.contains('popular') - a.classList.contains('popular');
+                    case 'featured':
+                        return b.classList.contains('featured') - a.classList.contains('featured');
+                    case 'alphabetical':
+                        return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
+                    default:
+                        return 0;
+                }
+            });
+            
+            items.forEach(item => grid.appendChild(item));
+        }
+
+        // Favorite functionality
+        function toggleFavorite(button) {
+            const icon = button.querySelector('svg');
+            const isFavorited = button.classList.contains('favorited');
+            
+            if (isFavorited) {
+                button.classList.remove('favorited');
+                icon.setAttribute('fill', 'none');
+                button.classList.remove('bg-red-500', 'text-white');
+                button.classList.add('bg-white/90', 'text-gray-600');
+            } else {
+                button.classList.add('favorited');
+                icon.setAttribute('fill', 'currentColor');
+                button.classList.remove('bg-white/90', 'text-gray-600');
+                button.classList.add('bg-red-500', 'text-white');
+            }
+        }
+
+        // Project modal functionality
+        const projectData = {
+            project1: {
+                title: "E-commerce Platform Redesign",
+                client: "TechCorp Solutions",
+                date: "January 2025",
+                category: "Web Design",
+                description: "Complete UX/UI overhaul of an existing e-commerce platform resulting in a 40% increase in conversion rates and improved user engagement.",
+                challenge: "The existing platform had a high bounce rate and low conversion rates due to poor user experience and outdated design patterns.",
+                solution: "We implemented a mobile-first design approach, streamlined the checkout process, and introduced personalized product recommendations.",
+                results: [
+                    "40% increase in conversion rates",
+                    "60% reduction in bounce rate",
+                    "25% increase in average order value",
+                    "Improved mobile user experience"
+                ],
+                technologies: ["Figma", "Adobe XD", "HTML/CSS", "JavaScript", "React"],
+                images: [
+                    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop&ixlib=rb-4.0.3",
+                    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.0.3"
+                ]
+            },
+            project2: {
+                title: "Sustainable Fashion Brand Identity",
+                client: "EcoStyle Co.",
+                date: "December 2024",
+                category: "Branding",
+                description: "Complete brand identity system including logo, packaging, and digital assets for an eco-conscious fashion startup.",
+                challenge: "Creating a brand identity that communicates sustainability while maintaining premium appeal and market competitiveness.",
+                solution: "Developed a minimalist design language using earth tones and organic shapes, with sustainable packaging solutions.",
+                results: [
+                    "Strong brand recognition in target market",
+                    "Successful product launch",
+                    "Positive customer feedback on packaging",
+                    "Award-winning design recognition"
+                ],
+                technologies: ["Adobe Illustrator", "Adobe Photoshop", "Adobe InDesign", "Figma"],
+                images: [
+                    "https://images.pexels.com/photos/1667088/pexels-photo-1667088.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    "https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=2564&auto=format&fit=crop&ixlib=rb-4.0.3"
+                ]
+            },
+            project3: {
+                title: "Corporate Headshot Series",
+                client: "InnovateTech",
+                date: "November 2024",
+                category: "Photography",
+                description: "Professional headshot photography for 50+ executives, featuring consistent lighting and brand-aligned styling.",
+                challenge: "Creating consistent, professional headshots for a large team while maintaining individual personality and brand alignment.",
+                solution: "Established a mobile studio setup with consistent lighting and backdrop system, with detailed style guidelines.",
+                results: [
+                    "50+ professional headshots delivered",
+                    "Consistent brand image across all materials",
+                    "High client satisfaction scores",
+                    "Ongoing partnership established"
+                ],
+                technologies: ["Canon EOS R5", "Professional Lighting", "Adobe Lightroom", "Adobe Photoshop"],
+                images: [
+                    "https://images.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg",
+                    "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                ]
+            },
+            project4: {
+                title: "React Dashboard Application",
+                client: "DataFlow Systems",
+                date: "October 2024",
+                category: "Development",
+                description: "Custom analytics dashboard with real-time data visualization, user management, and advanced filtering capabilities.",
+                challenge: "Building a scalable dashboard that could handle large datasets while maintaining fast performance and intuitive user experience.",
+                solution: "Implemented React with Redux for state management, integrated Chart.js for visualizations, and optimized for performance.",
+                results: [
+                    "Real-time data processing capability",
+                    "Improved decision-making speed",
+                    "Reduced manual reporting time by 80%",
+                    "Scalable architecture for future growth"
+                ],
+                technologies: ["React", "Redux", "Node.js", "Chart.js", "MongoDB", "Express.js"],
+                images: [
+                    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.0.3",
+                    "https://images.pexels.com/photos/270348/pexels-photo-270348.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                ]
+            },
+            project5: {
+                title: "Restaurant Website Redesign",
+                client: "Bella Vista",
+                date: "September 2024",
+                category: "Web Design",
+                description: "Modern website design with online reservation system, menu showcase, and mobile-first approach.",
+                challenge: "Creating an appetizing digital experience that drives reservations while showcasing the restaurant's atmosphere and cuisine.",
+                solution: "Designed a visually rich website with high-quality food photography, integrated reservation system, and mobile optimization.",
+                results: [
+                    "50% increase in online reservations",
+                    "Improved mobile user engagement",
+                    "Enhanced brand perception",
+                    "Streamlined customer experience"
+                ],
+                technologies: ["WordPress", "Custom PHP", "JavaScript", "CSS3", "MySQL"],
+                images: [
+                    "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.0.3"
+                ]
+            },
+            project6: {
+                title: "Tech Startup Logo Design",
+                client: "NextGen AI",
+                date: "August 2024",
+                category: "Branding",
+                description: "Modern logo design and brand guidelines for AI-focused technology startup, including variations and usage guidelines.",
+                challenge: "Creating a logo that represents cutting-edge AI technology while remaining approachable and memorable.",
+                solution: "Developed a geometric logo with subtle AI-inspired elements, comprehensive brand guidelines, and multiple variations.",
+                results: [
+                    "Strong brand recognition in tech industry",
+                    "Successful funding round presentation",
+                    "Positive stakeholder feedback",
+                    "Scalable brand system established"
+                ],
+                technologies: ["Adobe Illustrator", "Adobe Photoshop", "Figma", "Adobe InDesign"],
+                images: [
+                    "https://images.pixabay.com/photo/2016/12/30/10/03/logo-1940466_1280.jpg",
+                    "https://images.unsplash.com/photo-1611224923853-80b023f02d71?q=80&w=2339&auto=format&fit=crop&ixlib=rb-4.0.3"
+                ]
+            }
+        };
+
+        function openProjectModal(projectId) {
+            const modal = document.getElementById('project-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const project = projectData[projectId];
+
+            if (!project) return;
+
+            modalTitle.textContent = project.title;
+            
+            modalContent.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <img src="${project.images[0]}" alt="${project.title}" class="w-full h-64 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Client</h4>
+                                <p class="text-secondary">${project.client}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Date</h4>
+                                <p class="text-secondary">${project.date}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Category</h4>
+                                <p class="text-secondary">${project.category}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Status</h4>
+                                <p class="text-success">Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-primary mb-4">Project Overview</h3>
+                        <p class="text-secondary mb-6">${project.description}</p>
+                        
+                        <h4 class="font-semibold text-primary mb-2">Challenge</h4>
+                        <p class="text-secondary mb-4">${project.challenge}</p>
+                        
+                        <h4 class="font-semibold text-primary mb-2">Solution</h4>
+                        <p class="text-secondary mb-4">${project.solution}</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h4 class="font-semibold text-primary mb-4">Key Results</h4>
+                        <ul class="space-y-2">
+                            ${project.results.map(result => `<li class="flex items-center text-secondary"><svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>${result}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-primary mb-4">Technologies Used</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${project.technologies.map(tech => `<span class="px-3 py-1 bg-surface text-secondary text-sm rounded-full">${tech}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <h4 class="font-semibold text-primary mb-4">Additional Images</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${project.images.slice(1).map(image => `<img src="${image}" alt="${project.title}" class="w-full h-48 object-cover rounded-lg">`).join('')}
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center pt-6 border-t border-gray-200">
+                    <a href="contact_collaboration.html" class="btn-primary text-center">Start Similar Project</a>
+                    <button class="btn-secondary" onclick="shareProject('${projectId}')">Share Project</button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function shareProject(projectId) {
+            if (navigator.share) {
+                navigator.share({
+                    title: projectData[projectId].title,
+                    text: projectData[projectId].description,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const url = window.location.href;
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('Project URL copied to clipboard!');
+                });
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('project-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProjectModal();
+            }
+        });
+
+        // Load more functionality
+        document.getElementById('load-more-btn').addEventListener('click', function() {
+            // Simulate loading more projects
+            this.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-current inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Loading...
+            `;
+            
+            setTimeout(() => {
+                this.innerHTML = 'All Projects Loaded';
+                this.disabled = true;
+                this.classList.add('opacity-50', 'cursor-not-allowed');
+            }, 2000);
+        });
+
+        // View toggle functionality
+        document.getElementById('grid-view').addEventListener('click', function() {
+            document.getElementById('portfolio-grid').className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8';
+            this.classList.add('text-accent');
+            document.getElementById('masonry-view').classList.remove('text-accent');
+            document.getElementById('masonry-view').classList.add('text-secondary');
+        });
+
+        document.getElementById('masonry-view').addEventListener('click', function() {
+            document.getElementById('portfolio-grid').className = 'columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8';
+            this.classList.add('text-accent');
+            document.getElementById('grid-view').classList.remove('text-accent');
+            document.getElementById('grid-view').classList.add('text-secondary');
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation classes to portfolio items
+            portfolioItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.animation = 'fadeIn 0.6s ease-out forwards';
+                }, index * 100);
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
